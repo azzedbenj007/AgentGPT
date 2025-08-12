@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - Maintenance Prédictive</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Tableau de Bord de Maintenance Prédictive</h1>
+    </header>
+    <main>
+        <div class="info-card">
+            <h2>Informations Générales</h2>
+            <p><strong>ID Transformateur:</strong> {{ data.id_transformateur }}</p>
+        </div>
+        <div class="dashboard-grid">
+            <div class="metric-card status-{{ data.etat_sante | lower }}">
+                <h3>État de Santé</h3>
+                <p class="status-text">{{ data.etat_sante }}</p>
+            </div>
+            <div class="metric-card">
+                <h3>Prédiction de Panne</h3>
+                <p><span>{{ data.prediction_panne_jours }}</span> jours</p>
+            </div>
+            <div class="metric-card">
+                <h3>Température Huile</h3>
+                <p><span>{{ data.temperature_huile_c }}</span> °C</p>
+            </div>
+            <div class="metric-card">
+                <h3>Pression Huile</h3>
+                <p><span>{{ data.pression_huile_psi }}</span> PSI</p>
+            </div>
+            <div class="metric-card gas-analysis">
+                <h3>Analyse des Gaz (PPM)</h3>
+                <ul>
+                    <li>Hydrogène (H2): <strong>{{ data.analyse_gaz_dissous_ppm.hydrogene_h2 }}</strong></li>
+                    <li>Méthane (CH4): <strong>{{ data.analyse_gaz_dissous_ppm.methane_ch4 }}</strong></li>
+                    <li>Acétylène (C2H2): <strong>{{ data.analyse_gaz_dissous_ppm.acetylene_c2h2 }}</strong></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
